@@ -1,0 +1,10 @@
+HUONG DAN CHAY GIA SU TOAN 10 TREN MAY MACBOOK KHAC
+====================================================
+
+1. Giai nen file Toan10_GiaSu_Portable.zip thanh thu muc `toan10-gia-su`.
+2. Bam dup chuot vao file `start.command`.
+   - Neu macOS bao "unidentified developer": bam chuot phai vao `start.command` -> chon `Open` -> bam `Open`.
+   - Lan dau tien tren may moi, he thong tu tao `.venv` va cai thu vien (mat khoang 20-30 giay). Cac lan sau mo trong 1 giay.
+3. Trinh duyet se tu mo tai: http://127.0.0.1:8790
+   - De mo tren dien thoai (cung Wi-Fi) chup bai tap: xem dia chi http://192.168.x.x:8790 o goc duoi ben trai man hinh.
+4. Vao muc "Cai dat & API Key" de kiem tra hoac dan GEMINI_API_KEY neu can.

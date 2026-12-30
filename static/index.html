@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia Sư Toán 10 — GDPT 2018 &amp; Thầy Tâm Đức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=7" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">∑</div>
+        <div>
+          <div class="brand-title">Toán 10 Tâm Đức</div>
+          <div class="brand-sub">GDPT 2018 · Gia sư 1-1</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home">🏠 Hôm nay học gì</button>
+        <button class="nav-btn" data-view="tutor">💬 Hỏi Thầy (Voice / Ảnh)</button>
+        <button class="nav-btn" data-view="roadmap">🗺️ Lộ trình 9 chương</button>
+        <button class="nav-btn" data-view="tips">💡 Mẹo hay &amp; Video</button>
+        <button class="nav-btn" data-view="diagnostic">🧭 Tìm lỗ hổng 6–9</button>
+        <button class="nav-btn" data-view="insights">📊 Thành quả &amp; Phụ huynh</button>
+        <button class="nav-btn" data-view="settings">⚙️ Cài đặt &amp; API Key</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pill" id="tts-pill">
+          <span class="dot"></span>
+          <span id="tts-pill-text">Giọng Thiền Tâm Đức</span>
+        </div>
+        <div class="pill" id="key-pill">
+          <span class="dot"></span>
+          <span id="key-pill-text">Gemini: Đang kiểm tra...</span>
+        </div>
+        <div class="lan-hint" id="lan-hint"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <span class="eyebrow">Không gian học Toán nhẹ nhàng · Từng bước vững chắc</span>
+          <h1>Chào <span id="student-name-label">em</span>, hôm nay mình gỡ rối bài nào?</h1>
+          <p class="lead">
+            Mất căn bản không đáng sợ. Chỉ cần mang đúng bài tập tối nay hoặc một lỗ hổng nhỏ lớp 6–9 vào đây, Thầy Tâm Đức sẽ cùng em tách nhỏ từng bước cho đến khi thật sự hiểu.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openTutorQuick('photo')">📷 Chụp đề bài</button>
+            <button class="btn btn-accent" onclick="openTutorQuick('handwriting')">✍️ Chấm bài làm tay</button>
+            <button class="btn btn-outline" onclick="openTutorQuick('voice')">🎤 Hỏi bằng giọng nói</button>
+          </div>
+        </div>
+
+        <div class="card-grid cols-3" id="home-stats"></div>
+
+        <div class="section-row">
+          <h2>Bắt đầu nhanh từ gốc lớp 6–9</h2>
+          <button class="link-btn" onclick="switchView('roadmap')">Xem toàn bộ lộ trình →</button>
+        </div>
+        <div class="card-grid cols-2" id="home-base-lessons"></div>
+
+        <div class="panel soft" style="margin-top:20px;">
+          <div class="panel-head">
+            <h3>🧪 Máy kiểm tra nghiệm phương trình nhanh (SymPy cục bộ)</h3>
+            <span class="muted">Hoạt động 100% offline, không cần API key</span>
+          </div>
+          <div class="inline-form">
+            <input type="text" id="sympy-input" placeholder="Ví dụ: x^2 - 5*x + 6 = 0 hoặc 2*x - 4 = 8" />
+            <button class="btn btn-primary" onclick="runSympyVerify()">Kiểm tra</button>
+          </div>
+          <div id="sympy-output" class="sympy-output"></div>
+        </div>
+      </section>
+
+      <!-- TUTOR CHAT -->
+      <section class="view" id="view-tutor">
+        <div class="tutor-header">
+          <div>
+            <h2>Gia sư Gemini — Thầy Tâm Đức</h2>
+            <p class="muted">Hỏi bằng chữ, giọng nói hoặc chụp ảnh bài toán / bài làm viết tay của em.</p>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="socratic">💡 Gợi mở từng bước</button>
+            <button class="mode-btn" data-mode="direct">📖 Giải chi tiết</button>
+            <button class="mode-btn" data-mode="handwriting">✍️ Chấm bài làm tay</button>
+          </div>
+        </div>
+
+        <div class="tutor-layout">
+          <div class="sessions-pane">
+            <button class="btn btn-outline btn-block" onclick="newChatSession()">＋ Buổi hỏi mới</button>
+            <div class="session-list" id="session-list"></div>
+          </div>
+
+          <div class="chat-pane">
+            <div class="chat-context-bar" id="chat-context-bar" style="display:none;"></div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg assistant">
+                <div class="msg-meta">Thầy Tâm Đức</div>
+                <div class="msg-body">
+                  Chào em! Em cứ thoải mái gửi câu hỏi, chụp ảnh bài tập, hoặc bấm micro để hỏi bằng giọng nói nhé. Nếu chỗ nào lớp 6–9 em quên rồi, thầy sẽ nhắc lại thật nhẹ nhàng.
+                </div>
+                <div class="msg-actions">
+                  <button class="chip-btn" onclick="speakText('Chào em. Em cứ thoải mái gửi câu hỏi, chụp ảnh bài tập, hoặc bấm micro để hỏi bằng giọng nói nhé. Thầy luôn sẵn sàng giúp em hiểu tận gốc.')">🔊 Nghe thầy chào</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="attachment-preview" id="attachment-preview" style="display:none;"></div>
+
+            <div class="chat-composer">
+              <label class="icon-btn" title="Chụp ảnh trang vở trực tiếp">
+                📸
+                <input type="file" id="camera-input" accept="image/*" capture="environment" hidden />
+              </label>
+              <label class="icon-btn" title="Chọn ảnh từ thư viện">
+                🖼️
+                <input type="file" id="image-input" accept="image/*" hidden />
+              </label>
+              <button class="icon-btn" id="mic-btn" title="Hỏi bằng giọng nói" onclick="toggleVoiceRecord()">🎤</button>
+              <textarea id="chat-input" rows="2" placeholder="Nhập câu hỏi Toán 10 của em..."></textarea>
+              <button class="btn btn-primary" id="send-btn" onclick="sendChat()">Gửi</button>
+            </div>
+            <div class="mic-bar">
+              <label for="mic-device-select" class="muted">🎙️ Micro:</label>
+              <select id="mic-device-select" onchange="selectMicDevice(this.value)">
+                <option value="">Mặc định của trình duyệt</option>
+              </select>
+              <button class="chip-btn" type="button" onclick="testSelectedMic()" id="mic-test-btn">Kiểm tra mức âm</button>
+              <div class="mic-meter" title="Mức âm thanh micro"><div class="mic-meter-fill" id="mic-meter-fill"></div></div>
+            </div>
+            <div class="composer-hint" id="composer-hint">Mẹo: Chọn đúng <strong>MacBook Pro Microphone</strong> (tránh chọn BlackHole/thiết bị ảo). Chuyển sang chế độ "✍️ Chấm bài làm tay" rồi chụp vở nháp!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="view" id="view-roadmap">
+        <div class="view-head">
+          <div>
+            <h2>Lộ trình Toán 10 (GDPT 2018)</h2>
+            <p class="muted">Từ cầu nối lớp 6–9 đến trọn bộ 9 chương lớp 10. Bấm vào từng bài để học chi tiết, nghe giảng và làm bài kiểm tra nhỏ.</p>
+          </div>
+          <select id="roadmap-textbook" onchange="changeTextbook(this.value)">
+            <option value="kntt">Kết nối tri thức (KNTT)</option>
+            <option value="ctst">Chân trời sáng tạo (CTST)</option>
+            <option value="cd">Cánh diều (CD)</option>
+          </select>
+        </div>
+        <div id="roadmap-container"></div>
+      </section>
+
+      <!-- LESSON DETAIL -->
+      <section class="view" id="view-lesson">
+        <div class="lesson-topbar">
+          <button class="btn btn-outline" onclick="switchView('roadmap')">← Quay lại lộ trình</button>
+          <div class="lesson-topbar-actions">
+            <button class="btn btn-outline" id="btn-bookmark" onclick="toggleBookmark()">☆ Đánh dấu</button>
+            <button class="btn btn-accent" id="btn-lesson-tts" onclick="listenLessonIntro()">🔊 Nghe Thầy Tâm Đức tóm tắt</button>
+            <button class="btn btn-primary" id="btn-complete" onclick="markLessonComplete()">✓ Đã hiểu bài này</button>
+            <button class="btn btn-outline" onclick="askAboutCurrentLesson()">💬 Hỏi thầy bài này</button>
+          </div>
+        </div>
+        <article class="panel lesson-card" id="lesson-body"></article>
+        <div class="panel lesson-quiz-card" id="lesson-quiz"></div>
+      </section>
+
+      <!-- TIPS -->
+      <section class="view" id="view-tips">
+        <div class="view-head">
+          <div>
+            <h2>💡 Mẹo học nhanh &amp; Video hay</h2>
+            <p class="muted">Tổng hợp các mẹo nhớ công thức siêu tốc và video ngắn dễ hiểu giúp em không còn sợ Toán.</p>
+          </div>
+        </div>
+
+        <div class="card-grid cols-2">
+          <div class="panel" style="border-color: var(--primary); background: linear-gradient(135deg, #ffffff 0%, #f1f6f3 100%);">
+            <span class="badge done">Video Mẹo Lượng Giác</span>
+            <h3 style="margin-top:8px;">Mẹo học Lượng giác dễ nhớ (Facebook Reel)</h3>
+            <p class="muted">Video ngắn hướng dẫn mẹo nhớ nhanh giá trị lượng giác và cách suy luận không cần học vẹt.</p>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="https://web.facebook.com/reel/1785262049333808" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-block;">▶ Xem Video Mẹo Lượng Giác</a>
+              <button class="btn btn-outline" onclick="openLesson('ch3-l1')">📖 Mở bài Lượng giác</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <span class="badge warn">Mẹo 1 · Lớp 9–10</span>
+            <h3 style="margin-top:8px;">Thần chú Sin – Cos – Tan – Cot</h3>
+            <p><strong>Sin đi học</strong> (Đối / Huyền) · <strong>Cos không hư</strong> (Kề / Huyền) · <strong>Tan đoàn kết</strong> (Đối / Kề) · <strong>Cot kết đoàn</strong> (Kề / Đối).</p>
+            <p class="muted">Góc tù ($90^\circ &lt; \alpha &lt; 180^\circ$): chỉ $\sin\alpha$ dương, còn $\cos, \tan, \cot$ đều âm!</p>
+          </div>
+
+          <div class="panel">
+            <span class="badge warn">Mẹo 2 · Chương VI</span>
+            <h3 style="margin-top:8px;">Xét dấu tam thức bậc hai</h3>
+            <p>Khi có 2 nghiệm $x_1 &lt; x_2$, nhớ đúng 4 chữ: <strong>"Trong trái – Ngoài cùng"</strong> (giữa 2 nghiệm trái dấu với $a$, ngoài 2 nghiệm cùng dấu với $a$).</p>
+          </div>
+
+          <div class="panel">
+            <span class="badge warn">Mẹo 3 · Chương VIII</span>
+            <h3 style="margin-top:8px;">Phân biệt Chỉnh hợp ($A$) và Tổ hợp ($C$)</h3>
+            <p>Tự hỏi: <em>"Đổi chỗ 2 bạn có ra kết quả mới không?"</em><br/>• <strong>Có</strong> (chọn lớp trưởng &amp; lớp phó) → dùng <strong>$A_n^k$</strong>.<br/>• <strong>Không</strong> (chọn 2 bạn trực nhật) → dùng <strong>$C_n^k$</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAGNOSTIC -->
+      <section class="view" id="view-diagnostic">
+        <div class="view-head">
+          <div>
+            <h2>Kiểm tra nhanh tìm lỗ hổng (8 câu · không áp lực)</h2>
+            <p class="muted">Bài nhỏ này không tính điểm — chỉ giúp thầy biết em đang vướng ở mảng nào lớp 6–9 để gợi ý đúng bài cần vá trước.</p>
+          </div>
+        </div>
+        <div id="diagnostic-body"></div>
+      </section>
+
+      <!-- INSIGHTS / PARENT REPORT -->
+      <section class="view" id="view-insights">
+        <div class="view-head">
+          <div>
+            <h2>Thành quả của em &amp; Báo cáo phụ huynh</h2>
+            <p class="muted">Ghi nhận mọi câu hỏi, bài chụp ảnh và bài luyện tập để phát hiện đúng mảng cần củng cố.</p>
+          </div>
+          <button class="btn btn-outline" onclick="loadInsights()">↻ Làm mới</button>
+        </div>
+        <div class="card-grid cols-3" id="insights-summary"></div>
+
+        <div class="card-grid cols-2" style="margin-top:20px;">
+          <div class="panel">
+            <h3>Mảng kiến thức cần ưu tiên (theo câu hỏi &amp; lỗi sai)</h3>
+            <div id="insights-branches"></div>
+          </div>
+          <div class="panel">
+            <h3>Bài học đã đánh dấu &amp; Lỗ hổng gốc theo lớp</h3>
+            <div id="insights-bookmarks"></div>
+            <div id="insights-grades" style="margin-top:16px;"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:20px;">
+          <h3>Lịch sử học tập gần đây</h3>
+          <div id="insights-history"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="view-head">
+          <div>
+            <h2>Cài đặt &amp; Kết nối Gemini API</h2>
+            <p class="muted">Mọi dữ liệu học tập, bài đánh dấu và lịch sử đều lưu cục bộ trên máy Mac này (SQLite).</p>
+          </div>
+        </div>
+        <div class="panel" style="max-width:680px;">
+          <div class="form-group">
+            <label>Tên gọi thân mật của bé</label>
+            <input type="text" id="set-name" placeholder="Ví dụ: Minh, Lan, Em..." />
+          </div>
+          <div class="form-group">
+            <label>Gemini API Key (để bật chatbot hỏi bài, đọc ảnh, nghe giọng nói)</label>
+            <input type="password" id="set-key" placeholder="Dán GEMINI_API_KEY của phụ huynh (AIza...)" />
+            <small class="muted">Nếu để trống khi lưu, key hiện tại sẽ được giữ nguyên. Lộ trình, bài giảng, kiểm tra lỗ hổng và SymPy vẫn chạy 100% offline.</small>
+          </div>
+          <div class="form-group">
+            <label>Mô hình Gemini</label>
+            <select id="set-model">
+              <option value="gemini-helium">Gemini Helium (Nhanh, thông minh — khuyên dùng)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon (Mạnh nhất cho bài khó)</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Siêu nhanh, tiết kiệm)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bộ sách giáo khoa trường đang học</label>
+            <select id="set-textbook">
+              <option value="kntt">Kết nối tri thức với cuộc sống (KNTT)</option>
+              <option value="ctst">Chân trời sáng tạo (CTST)</option>
+              <option value="cd">Cánh diều (CD)</option>
+            </select>
+          </div>
+          <div class="form-group checkbox-row">
+            <input type="checkbox" id="set-autoplay" />
+            <label for="set-autoplay">Tự động đọc tóm tắt bằng giọng <strong>Thiền Tâm Đức</strong> sau mỗi câu trả lời</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveSettings()">Lưu cài đặt</button>
+            <button class="btn btn-outline" onclick="warmTTS()">🔊 Khởi động trước giọng Thiền Tâm Đức</button>
+          </div>
+          <div id="settings-msg" class="muted" style="margin-top:10px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Global audio player bar -->
+  <div class="audio-bar" id="audio-bar" style="display:none;">
+    <div class="audio-bar-label">
+      <span>🎙️ Giọng Thiền Tâm Đức</span>
+      <span id="audio-status-text" class="muted">Đang phát...</span>
+    </div>
+    <audio id="tts-audio" controls></audio>
+    <button class="icon-btn" onclick="hideAudioBar()" title="Đóng">✕</button>
+  </div>
+
+  <script src="/static/app.js?v=11"></script>
+</body>
+</html>
