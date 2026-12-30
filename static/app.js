@@ -901,7 +901,17 @@ function newChatSession() {
   loadChatSessions();
 }
 
+function toggleSessionsSheet(forceState) {
+  const pane = document.getElementById("sessions-pane");
+  const backdrop = document.getElementById("sessions-backdrop");
+  if (!pane || !backdrop) return;
+  const shouldOpen = typeof forceState === "boolean" ? forceState : !pane.classList.contains("sheet-open");
+  pane.classList.toggle("sheet-open", shouldOpen);
+  backdrop.hidden = !shouldOpen;
+}
+
 async function openChatSession(id) {
+  toggleSessionsSheet(false);
   state.currentSessionId = id;
   const data = await api(`/api/chat/sessions/${id}`);
   const box = document.getElementById("chat-messages");

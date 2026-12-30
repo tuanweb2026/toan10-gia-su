@@ -2,15 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Gia Sư Toán 10 — GDPT 2018 &amp; Thầy Tâm Đức</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5a45'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="/static/styles.css?v=7" />
+  <link rel="stylesheet" href="/static/styles.css?v=9" />
 </head>
 <body>
   <div class="app-shell">
@@ -90,16 +91,24 @@
             <h2>Gia sư Gemini — Thầy Tâm Đức</h2>
             <p class="muted">Hỏi bằng chữ, giọng nói hoặc chụp ảnh bài toán / bài làm viết tay của em.</p>
           </div>
-          <div class="mode-switch">
-            <button class="mode-btn active" data-mode="socratic">💡 Gợi mở từng bước</button>
-            <button class="mode-btn" data-mode="direct">📖 Giải chi tiết</button>
-            <button class="mode-btn" data-mode="handwriting">✍️ Chấm bài làm tay</button>
+          <div class="tutor-header-controls">
+            <div class="mode-switch">
+              <button class="mode-btn active" data-mode="socratic">💡 Gợi mở từng bước</button>
+              <button class="mode-btn" data-mode="direct">📖 Giải chi tiết</button>
+              <button class="mode-btn" data-mode="handwriting">✍️ Chấm bài làm tay</button>
+            </div>
+            <button class="btn btn-outline mobile-sessions-btn" type="button" onclick="toggleSessionsSheet()">🗂️ Lịch sử hỏi</button>
           </div>
         </div>
 
+        <div class="sheet-backdrop" id="sessions-backdrop" hidden onclick="toggleSessionsSheet(false)"></div>
         <div class="tutor-layout">
-          <div class="sessions-pane">
-            <button class="btn btn-outline btn-block" onclick="newChatSession()">＋ Buổi hỏi mới</button>
+          <div class="sessions-pane" id="sessions-pane">
+            <div class="sheet-head">
+              <strong>🗂️ Lịch sử buổi hỏi</strong>
+              <button class="icon-btn sheet-close-btn" type="button" onclick="toggleSessionsSheet(false)" aria-label="Đóng">✕</button>
+            </div>
+            <button class="btn btn-outline btn-block" onclick="newChatSession(); toggleSessionsSheet(false);">＋ Buổi hỏi mới</button>
             <div class="session-list" id="session-list"></div>
           </div>
 
@@ -140,7 +149,7 @@
               <button class="chip-btn" type="button" onclick="testSelectedMic()" id="mic-test-btn">Kiểm tra mức âm</button>
               <div class="mic-meter" title="Mức âm thanh micro"><div class="mic-meter-fill" id="mic-meter-fill"></div></div>
             </div>
-            <div class="composer-hint" id="composer-hint">Mẹo: Chọn đúng <strong>MacBook Pro Microphone</strong> (tránh chọn BlackHole/thiết bị ảo). Chuyển sang chế độ "✍️ Chấm bài làm tay" rồi chụp vở nháp!</div>
+            <div class="composer-hint" id="composer-hint">Mẹo: Chuyển sang chế độ <strong>"✍️ Chấm bài làm tay"</strong> rồi bấm 📸 chụp vở nháp — thầy sẽ chỉ đúng bước đầu tiên em bị sai!</div>
           </div>
         </div>
       </section>
@@ -315,6 +324,6 @@
     <button class="icon-btn" onclick="hideAudioBar()" title="Đóng">✕</button>
   </div>
 
-  <script src="/static/app.js?v=11"></script>
+  <script src="/static/app.js?v=12"></script>
 </body>
 </html>

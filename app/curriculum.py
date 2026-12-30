@@ -478,7 +478,7 @@ Giá trị lớn nhất hoặc nhỏ nhất của biểu thức $F(x, y) = mx + 
         "content_md": """### 1. Góc tù ($90^\\circ < \\alpha < 180^\\circ$) khác gì góc nhọn?
 - $\\sin\\alpha > 0$ (vẫn **dương**)
 - $\\cos\\alpha < 0$, $\\tan\\alpha < 0$, $\\cot\\alpha < 0$ (bị **âm**!)
-- **Hai góc bù nhau ($\alpha$ và $180^\\circ - \alpha$):** $\\sin$ giữ nguyên, còn $\\cos, \\tan, \\cot$ đổi dấu.
+- **Hai góc bù nhau ($\\alpha$ và $180^\\circ - \\alpha$):** $\\sin$ giữ nguyên, còn $\\cos, \\tan, \\cot$ đổi dấu.
 
 ### 2. Định lý Cô-sin (siêu hữu ích!)
 $$a^2 = b^2 + c^2 - 2bc\\cos A$$
